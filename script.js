@@ -28,8 +28,28 @@ document.addEventListener('DOMContentLoaded', () => {
                 data.styles.color_palette
             );
             // populateCheckboxes('extra_elements_container', 'composition.extra_elements', data.composition.extra_elements); // Removed
-            populateCheckboxes('replaceable_elements_container', 'adaptation_rules.replaceable_elements', data.adaptation_rules.replaceable_elements);
-            populateCheckboxes('fixed_elements_container', 'adaptation_rules.fixed_elements', data.adaptation_rules.fixed_elements);
+            // populateCheckboxes('replaceable_elements_container', 'adaptation_rules.replaceable_elements', data.adaptation_rules.replaceable_elements); // Removed
+            // populateCheckboxes('fixed_elements_container', 'adaptation_rules.fixed_elements', data.adaptation_rules.fixed_elements); // Removed
+
+            // Initialize Hybrid Tag Input for Replaceable Elements
+            new TagInputManager(
+                'replaceable_elements_wrapper',
+                'replaceable_elements_input',
+                'replaceable_elements_tags',
+                'replaceable_elements_suggestions',
+                'adaptation_rules.replaceable_elements',
+                data.adaptation_rules.replaceable_elements
+            );
+
+            // Initialize Hybrid Tag Input for Fixed Elements
+            new TagInputManager(
+                'fixed_elements_wrapper',
+                'fixed_elements_input',
+                'fixed_elements_tags',
+                'fixed_elements_suggestions',
+                'adaptation_rules.fixed_elements',
+                data.adaptation_rules.fixed_elements
+            );
 
             // Initialize Hybrid Tag Input for Extra Elements
             new TagInputManager(
