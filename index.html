@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual AI Prompt Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Visual AI Prompt Generator</h1>
+            <p>Create stunning prompts with precision and style.</p>
+        </header>
+
+        <main>
+            <form id="promptForm">
+                <!-- Section 1: Core Concept -->
+                <section class="glass-panel">
+                    <h2><span class="icon">💡</span> Core Concept</h2>
+                    <div class="form-group">
+                        <label for="concept">Concept Description</label>
+                        <textarea id="concept" name="concept"
+                            placeholder="Describe the core idea (e.g., A futuristic city with flying cars...)"
+                            required></textarea>
+                    </div>
+                </section>
+
+                <!-- Section 2: Composition -->
+                <section class="glass-panel">
+                    <h2><span class="icon">🖼️</span> Composition</h2>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="main_subject">Main Subject</label>
+                            <input type="text" id="main_subject" name="composition.main_subject"
+                                placeholder="e.g., A red sports car" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="background">Background</label>
+                            <input type="text" id="background" name="composition.background" list="background_options"
+                                placeholder="Select or type...">
+                            <datalist id="background_options"></datalist>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Extra Elements (Multi-select)</label>
+                        <div id="extra_elements_container" class="tags-input-container">
+                            <!-- Checkboxes will be injected here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Style & Mood -->
+                <section class="glass-panel">
+                    <h2><span class="icon">🎨</span> Style & Mood</h2>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="art_style">Art Style</label>
+                            <input type="text" id="art_style" name="style.art_style" list="art_style_options"
+                                placeholder="Select or type...">
+                            <datalist id="art_style_options"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label for="lighting">Lighting</label>
+                            <input type="text" id="lighting" name="style.lighting" list="lighting_options"
+                                placeholder="Select or type...">
+                            <datalist id="lighting_options"></datalist>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="mood">Mood</label>
+                        <input type="text" id="mood" name="mood" list="mood_options" placeholder="Select or type...">
+                        <datalist id="mood_options"></datalist>
+                    </div>
+                    <div class="form-group">
+                        <label>Color Palette (Multi-select)</label>
+                        <div id="color_palette_container" class="tags-input-container"></div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Camera Settings -->
+                <section class="glass-panel">
+                    <h2><span class="icon">📷</span> Camera Settings</h2>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="angle">Camera Angle</label>
+                            <input type="text" id="angle" name="camera_settings.angle" list="angle_options"
+                                placeholder="Select or type...">
+                            <datalist id="angle_options"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label for="lens">Lens</label>
+                            <input type="text" id="lens" name="camera_settings.lens" list="lens_options"
+                                placeholder="Select or type...">
+                            <datalist id="lens_options"></datalist>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: Adaptation Rules -->
+                <section class="glass-panel">
+                    <h2><span class="icon">⚙️</span> Adaptation Rules</h2>
+                    <div class="form-group">
+                        <label>Replaceable Elements (Multi-select)</label>
+                        <div id="replaceable_elements_container" class="tags-input-container"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Fixed Elements (Multi-select)</label>
+                        <div id="fixed_elements_container" class="tags-input-container"></div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Template -->
+                <section class="glass-panel">
+                    <h2><span class="icon">📝</span> Prompt Template</h2>
+                    <div class="form-group">
+                        <label for="prompt_template">Template String</label>
+                        <textarea id="prompt_template" name="prompt_template"
+                            placeholder="Create a {art_style} image of {main_subject}..." rows="4"></textarea>
+                        <p class="hint">Use placeholders like {main_subject}, {color_palette}, {art_style} etc.</p>
+                    </div>
+                </section>
+
+                <div class="actions">
+                    <button type="button" id="generateBtn" class="btn-primary">Generate Prompt JSON</button>
+                </div>
+            </form>
+
+            <!-- Output Section -->
+            <section id="outputSection" class="glass-panel hidden">
+                <h2><span class="icon">🚀</span> Generated Result</h2>
+                <div class="output-container">
+                    <pre><code id="jsonOutput"></code></pre>
+                    <button id="copyBtn" class="btn-secondary">Copy to Clipboard</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
