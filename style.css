@@ -177,24 +177,25 @@ textarea:focus {
     box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
 }
 
-textarea {
-    resize: vertical;
-    min-height: 100px;
-}
-
-.grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-@media (max-width: 768px) {
-    .grid-2 {
-        grid-template-columns: 1fr;
-    }
-}
-
 /* Tags Input (Multi-select) */
+.search-input {
+    width: 100%;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: rgba(15, 23, 42, 0.8);
+}
+
 .tags-input-container {
     display: flex;
     flex-wrap: wrap;
@@ -205,10 +206,6 @@ textarea {
     background: var(--input-bg);
     border-radius: 8px;
     border: 1px solid var(--glass-border);
-}
-
-.tag-checkbox {
-    display: none;
 }
 
 .tag-label {

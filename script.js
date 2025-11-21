@@ -20,8 +20,39 @@ document.addEventListener('DOMContentLoaded', () => {
             populateCheckboxes('extra_elements_container', 'composition.extra_elements', data.composition.extra_elements);
             populateCheckboxes('replaceable_elements_container', 'adaptation_rules.replaceable_elements', data.adaptation_rules.replaceable_elements);
             populateCheckboxes('fixed_elements_container', 'adaptation_rules.fixed_elements', data.adaptation_rules.fixed_elements);
+
+            // Initialize search functionality
+            setupSearch();
         })
         .catch(error => console.error('Error loading options:', error));
+
+    function setupSearch() {
+        const searchInputs = document.querySelectorAll('.search-input');
+
+        searchInputs.forEach(input => {
+            input.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const targetId = e.target.dataset.target;
+                const container = document.getElementById(targetId);
+
+                if (!container) return;
+
+                const items = container.querySelectorAll('div'); // Each checkbox is wrapped in a div
+
+                items.forEach(item => {
+                    const label = item.querySelector('label');
+                    if (label) {
+                        const text = label.textContent.toLowerCase();
+                        if (text.includes(searchTerm)) {
+                            item.style.display = '';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+    }
 
     function populateDatalist(id, options) {
         const datalist = document.getElementById(id);
