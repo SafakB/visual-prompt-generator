@@ -16,7 +16,17 @@ document.addEventListener('DOMContentLoaded', () => {
             populateDatalist('angle_options', data.camera_settings.angle);
             populateDatalist('lens_options', data.camera_settings.lens);
 
-            populateCheckboxes('color_palette_container', 'style.color_palette', data.styles.color_palette);
+            // populateCheckboxes('color_palette_container', 'style.color_palette', data.styles.color_palette); // Removed
+
+            // Initialize Hybrid Tag Input for Color Palette
+            new TagInputManager(
+                'color_palette_wrapper',
+                'color_palette_input',
+                'color_palette_tags',
+                'color_palette_suggestions',
+                'style.color_palette',
+                data.styles.color_palette
+            );
             // populateCheckboxes('extra_elements_container', 'composition.extra_elements', data.composition.extra_elements); // Removed
             populateCheckboxes('replaceable_elements_container', 'adaptation_rules.replaceable_elements', data.adaptation_rules.replaceable_elements);
             populateCheckboxes('fixed_elements_container', 'adaptation_rules.fixed_elements', data.adaptation_rules.fixed_elements);

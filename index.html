@@ -38,7 +38,7 @@
                 </section>
 
                 <!-- Section 2: Composition -->
-                <section class="glass-panel" style="z-index: 2;">
+                <section class="glass-panel" style="z-index: 8;">
                     <h2><span class="icon">🖼️</span> Composition</h2>
                     <div class="grid-2">
                         <div class="form-group">
@@ -65,7 +65,7 @@
                 </section>
 
                 <!-- Section 3: Style & Mood -->
-                <section class="glass-panel">
+                <section class="glass-panel" style="z-index: 7;">
                     <h2><span class="icon">🎨</span> Style & Mood</h2>
                     <div class="grid-2">
                         <div class="form-group">
@@ -88,9 +88,12 @@
                     </div>
                     <div class="form-group">
                         <label>Color Palette (Multi-select)</label>
-                        <input type="text" class="search-input" placeholder="Search colors..."
-                            data-target="color_palette_container">
-                        <div id="color_palette_container" class="tags-input-container"></div>
+                        <div class="tag-input-wrapper" id="color_palette_wrapper">
+                            <div class="tags-container" id="color_palette_tags"></div>
+                            <input type="text" class="tag-input" id="color_palette_input"
+                                placeholder="Type to add or search..." autocomplete="off">
+                        </div>
+                        <div id="color_palette_suggestions" class="suggestions-list hidden"></div>
                     </div>
                 </section>
 
