@@ -4,6 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const outputSection = document.getElementById('outputSection');
     const jsonOutput = document.getElementById('jsonOutput');
     const copyBtn = document.getElementById('copyBtn');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalClose = document.getElementById('modalClose');
 
     // Load options
     fetch('options.json')
@@ -350,8 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Display JSON
         jsonOutput.textContent = JSON.stringify(result, null, 2);
-        outputSection.classList.remove('hidden');
-        outputSection.scrollIntoView({ behavior: 'smooth' });
+        modalOverlay.classList.remove('hidden');
     });
 
     copyBtn.addEventListener('click', () => {
@@ -363,5 +364,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 copyBtn.textContent = originalText;
             }, 2000);
         });
+    });
+    modalClose.addEventListener('click', () => {
+        modalOverlay.classList.add('hidden');
+    });
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+            modalOverlay.classList.add('hidden');
+        }
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            modalOverlay.classList.add('hidden');
+        }
     });
 });

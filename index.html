@@ -151,14 +151,19 @@
                 </section>
             </form>
 
-            <!-- Output Section -->
-            <section id="outputSection" class="glass-panel hidden">
-                <h2><span class="icon">🚀</span> Generated Result</h2>
-                <div class="output-container">
-                    <pre><code id="jsonOutput"></code></pre>
-                    <button id="copyBtn" class="btn-secondary">Copy to Clipboard</button>
+            <!-- Output Modal -->
+            <div id="modalOverlay" class="modal-overlay hidden">
+                <div class="modal">
+                    <button type="button" id="modalClose" class="modal-close">×</button>
+                    <section id="outputSection" class="glass-panel">
+                        <h2><span class="icon">🚀</span> Generated Result</h2>
+                        <div class="output-container">
+                            <pre><code id="jsonOutput"></code></pre>
+                            <button id="copyBtn" class="btn-secondary">Copy to Clipboard</button>
+                        </div>
+                    </section>
                 </div>
-            </section>
+            </div>
         </main>
     </div>
     <div class="actions">
