@@ -266,7 +266,9 @@ textarea {
 /* Buttons */
 .actions {
     text-align: center;
-    margin-top: 40px;
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
 }
 
 .btn-primary {
