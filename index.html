@@ -38,7 +38,7 @@
                 </section>
 
                 <!-- Section 2: Composition -->
-                <section class="glass-panel">
+                <section class="glass-panel" style="z-index: 2;">
                     <h2><span class="icon">🖼️</span> Composition</h2>
                     <div class="grid-2">
                         <div class="form-group">
@@ -55,11 +55,12 @@
                     </div>
                     <div class="form-group">
                         <label>Extra Elements (Multi-select)</label>
-                        <input type="text" class="search-input" placeholder="Search extra elements..."
-                            data-target="extra_elements_container">
-                        <div id="extra_elements_container" class="tags-input-container">
-                            <!-- Checkboxes will be injected here -->
+                        <div class="tag-input-wrapper" id="extra_elements_wrapper">
+                            <div class="tags-container" id="extra_elements_tags"></div>
+                            <input type="text" class="tag-input" id="extra_elements_input"
+                                placeholder="Type to add or search..." autocomplete="off">
                         </div>
+                        <div id="extra_elements_suggestions" class="suggestions-list hidden"></div>
                     </div>
                 </section>
 
