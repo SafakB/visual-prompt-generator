@@ -2,6 +2,9 @@
 
 **Visual AI Prompt Generator**, **Nano Banana** ve diğer AI görsel oluşturma modelleri (Midjourney, Stable Diffusion, DALL-E vb.) için detaylı, yapılandırılmış ve stilistik olarak tutarlı promptlar (istemler) oluşturmanıza yardımcı olmak için tasarlanmış web tabanlı bir araçtır.
 
+<img width="877" height="1009" alt="image" src="https://github.com/user-attachments/assets/9bc1e8d0-b025-414d-9cea-2a65370c75e8" />
+
+
 ## Özellikler
 
 *   **Kapsamlı Seçenekler:** Sanat stili, aydınlatma, kamera açıları ve daha fazlası için küratörlü seçenekler sunar.
